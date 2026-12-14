@@ -1,0 +1,72 @@
+# Виртуальное окружение и кэш Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Секреты и локальная конфигурация
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+github_token*
+*.token
+
+# Временные файлы
+*.tmp
+*.temp
+*.bak
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Логи выполнения. Каталог logs/ сохраняется через .gitkeep.
+logs/**
+!logs/.gitkeep
+*.log
+
+# Локальные базы SQLite и их служебные файлы
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+
+# MLflow: база, история запусков и артефакты моделей не коммитятся.
+# Они сохраняются резервной копией вместе, см. docs/backup_strategy.md.
+mlflow/
+mlruns/
+mlartifacts/
+
+# Бинарные модели. Небольшие отчёты, графики и материалы презентации остаются в Git.
+models/**
+!models/.gitkeep
+*.pkl
+*.pickle
+*.joblib
+
+# Служебные данные Airflow и Docker. Исходники DAG в dags/ не игнорируются.
+airflow/
+docker-data/
+.docker/
+
+# Резервные архивы. Каталог backups/ сохраняется через .gitkeep.
+backups/*.zip
+backups/*.7z
+backups/*.tar
+backups/*.tar.gz
+backups/*.tgz
