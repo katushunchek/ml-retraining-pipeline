@@ -12,6 +12,7 @@
 - Прогон с дрифтом `manual_drift_pipeline_20261221`: PSI 4.85, PyCaret, версия 4 в Staging.
 - Flask A/B, holdout 114 строк, решение KEEP_PRODUCTION.
 - `pytest tests`: 58 passed.
+- GitHub: https://github.com/katushunchek/ml-retraining-pipeline
 
 ## Скриншоты
 

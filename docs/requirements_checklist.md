@@ -10,8 +10,8 @@
 | 4 | Новая модель регистрируется и проходит проверку перед Staging | Выполнено | Версия 4 в Staging после dummy gate. Версия 3 сохранена в истории | `reports/retrain/retrain_summary.json` |
 | 5 | Flask делит трафик и логирует заявки | Выполнено | Режимы 50/50, 70/30, 100/0; журнал с признаками, версией, предсказанием | `reports/ab/http_lab.json`, `src/serving/app.py` |
 | 6 | Метрики в едином отчёте и обоснованное решение A/B | Выполнено | Holdout 114 строк, Мак-Немар, решение KEEP_PRODUCTION | `reports/ab/holdout_evaluation.json` |
-| 7 | Git versioning и конфигурация оформлены | Выполнено после commit/push этой сессии | Конфиги в `configs/`, код в Git | `configs/`, `.gitignore` |
+| 7 | Git versioning и конфигурация оформлены | Выполнено | Код, конфиги и `.gitignore` в Git, секреты и локальные базы исключены | `configs/`, `.gitignore` |
 | 8 | Материалы для презентации или демонстрации | Выполнено для доказательной базы | Графики, JSON/CSV и скриншоты Airflow, MLflow и Flask сохранены. Презентация Google Slides не создавалась | `presentation/` |
-| 9 | Отдельный публичный репозиторий | Выполнено после push | https://github.com/katushunchek/ml-retraining-pipeline | корень репозитория |
+| 9 | Отдельный публичный репозиторий | Выполнено | Публичный репозиторий, `origin/main` совпадает с локальным SHA | https://github.com/katushunchek/ml-retraining-pipeline |
 
 Презентация Google Slides не объявляется готовой.
