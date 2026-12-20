@@ -1,0 +1,7 @@
+{
+  "decision": "KEEP_PRODUCTION",
+  "applied": false,
+  "production_changed": false,
+  "tracking_uri": "http://127.0.0.1:5001",
+  "reason": "Несогласных пар меньше 25 или выборка короче 30: p-value показан, значимость не заявляется"
+}

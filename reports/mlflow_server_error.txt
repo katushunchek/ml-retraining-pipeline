@@ -1,0 +1,15 @@
+Локальный mlflow server с backend sqlite не запустился.
+Версии не менялись.
+
+Команда:
+.\.venv\Scripts\python.exe -m mlflow server --backend-store-uri sqlite:///mlflow/mlflow.db --artifacts-destination mlflow/artifacts --host 127.0.0.1 --port 5000
+
+Ошибка:
+ImportError: cannot import name 'FallbackAsyncAdaptedQueuePool' from 'sqlalchemy.pool'
+
+Установлен SQLAlchemy 2.1.10 как транзитивная зависимость MLflow 2.16.0
+(ограничение пакета sqlalchemy<3,>=1.4.0). В SQLAlchemy 2.1 этого класса уже нет.
+Прямые пины из requirements/pipeline.txt не изменялись.
+
+Проверка log_experiment=True после этого выполнена через файловое хранилище
+MLFLOW_TRACKING_URI=file:./mlruns. Эта проверка сервер не использует.

@@ -1,0 +1,10 @@
+# Правило решения фиксируется до просмотра результатов A/B.
+alpha: 0.05
+primary_metric: recall
+positive_class: 1
+min_holdout: 30
+min_discordant_for_claim: 25
+promote_requires:
+  recall_b_greater_than_a: true
+  p_value_below_alpha: true
+  favors_b: true

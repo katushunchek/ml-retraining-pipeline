@@ -1,0 +1,7 @@
+FROM apache/airflow:2.11.2-python3.11
+
+# Only the Docker provider is installed here. Training libraries stay in the pipeline image.
+USER airflow
+RUN pip install --no-cache-dir \
+    "apache-airflow-providers-docker==4.5.2" \
+    --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.11.2/constraints-3.11.txt"

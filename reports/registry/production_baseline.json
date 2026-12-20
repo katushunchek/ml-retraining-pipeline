@@ -1,0 +1,232 @@
+{
+  "algorithm": "LogisticRegression",
+  "hyperparameters": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": null,
+    "max_iter": 1000,
+    "multi_class": "auto",
+    "n_jobs": null,
+    "penalty": "l2",
+    "random_state": 42,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "preprocessing": [
+    "SimpleImputer(strategy=mean) на 30 признаках",
+    "SimpleImputer(strategy=most_frequent) с пустым списком категориальных столбцов",
+    "CleanColumnNames"
+  ],
+  "feature_count": 30,
+  "feature_names": [
+    "mean radius",
+    "mean texture",
+    "mean perimeter",
+    "mean area",
+    "mean smoothness",
+    "mean compactness",
+    "mean concavity",
+    "mean concave points",
+    "mean symmetry",
+    "mean fractal dimension",
+    "radius error",
+    "texture error",
+    "perimeter error",
+    "area error",
+    "smoothness error",
+    "compactness error",
+    "concavity error",
+    "concave points error",
+    "symmetry error",
+    "fractal dimension error",
+    "worst radius",
+    "worst texture",
+    "worst perimeter",
+    "worst area",
+    "worst smoothness",
+    "worst compactness",
+    "worst concavity",
+    "worst concave points",
+    "worst symmetry",
+    "worst fractal dimension"
+  ],
+  "scheme": {
+    "dataset": "data/splits/reference.csv",
+    "train_size": 0.8,
+    "data_split_shuffle": true,
+    "data_split_stratify": true,
+    "session_id": 42,
+    "fold": 5,
+    "fold_strategy": "stratifiedkfold",
+    "fold_shuffle": false,
+    "positive_label": 1,
+    "metric": "Recall",
+    "aggregation": "mean",
+    "display_decimals": 4,
+    "dummy_strategy": "most_frequent"
+  },
+  "reference_rows": 455,
+  "train_rows": 364,
+  "internal_test_rows": 91,
+  "internal_test_used_for_fit": false,
+  "internal_test_scored": false,
+  "holdout_used": false,
+  "lightgbm_retrained": false,
+  "metrics": {
+    "Accuracy": {
+      "folds": [
+        0.958904109589041,
+        0.9178082191780822,
+        0.958904109589041,
+        0.9178082191780822,
+        0.9305555555555556
+      ],
+      "mean": 0.9367960426179603,
+      "rounded": 0.9368
+    },
+    "AUC": {
+      "folds": [
+        0.9975845410628019,
+        0.9887278582930756,
+        0.9766505636070854,
+        0.9880952380952381,
+        0.9934156378600824
+      ],
+      "mean": 0.9888947677836567,
+      "rounded": 0.9889
+    },
+    "Recall": {
+      "folds": [
+        0.9259259259259259,
+        0.8888888888888888,
+        0.9629629629629629,
+        0.8571428571428571,
+        0.8518518518518519
+      ],
+      "mean": 0.8973544973544973,
+      "rounded": 0.8974
+    },
+    "Precision": {
+      "folds": [
+        0.9615384615384616,
+        0.8888888888888888,
+        0.9285714285714286,
+        0.9230769230769231,
+        0.9583333333333334
+      ],
+      "mean": 0.9320818070818071,
+      "rounded": 0.9321
+    },
+    "F1": {
+      "folds": [
+        0.9433962264150944,
+        0.8888888888888888,
+        0.9454545454545454,
+        0.8888888888888888,
+        0.9019607843137255
+      ],
+      "mean": 0.9137178667922287,
+      "rounded": 0.9137
+    },
+    "Kappa": {
+      "folds": [
+        0.911156186612576,
+        0.8236714975845411,
+        0.9125049940071914,
+        0.8238133547868061,
+        0.8484848484848485
+      ],
+      "mean": 0.8639261762951925,
+      "rounded": 0.8639
+    },
+    "MCC": {
+      "folds": [
+        0.9115560029034193,
+        0.8236714975845411,
+        0.9128933289232578,
+        0.8252377401851169,
+        0.8520128672302584
+      ],
+      "mean": 0.8650742873653187,
+      "rounded": 0.8651
+    }
+  },
+  "estimator_n_iter": [
+    1000
+  ],
+  "previous_pycaret_recall_not_used": 0.8974,
+  "local_predict": {
+    "predictions": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "positive_probability": [
+      0.0002306136266040291,
+      3.0302445434460066e-06,
+      0.5673856598992614,
+      0.9999999999999953,
+      0.013736828180889435
+    ],
+    "fitted": true
+  },
+  "registered_predict": {
+    "predictions": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "positive_probability": [
+      0.0002306136266040291,
+      3.0302445434460066e-06,
+      0.5673856598992614,
+      0.9999999999999953,
+      0.013736828180889435
+    ],
+    "fitted": true
+  },
+  "production_predict": {
+    "predictions": [
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    "positive_probability": [
+      0.0002306136266040291,
+      3.0302445434460066e-06,
+      0.5673856598992614,
+      0.9999999999999953,
+      0.013736828180889435
+    ],
+    "fitted": true
+  },
+  "staging_predict": [
+    0,
+    0,
+    1,
+    1,
+    0
+  ],
+  "local_model_path": "models/logistic_regression_baseline.pkl",
+  "tracking_uri": "http://127.0.0.1:5000",
+  "server_run_id": "b7e511fb820b4473a937a804a242ab4f",
+  "registered_name": "breast_cancer_classifier",
+  "version": "2",
+  "model_uri": "models:/breast_cancer_classifier/2",
+  "production_stage": "Production",
+  "staging_version": "1",
+  "staging_stage": "Staging",
+  "lightgbm_sha256_unchanged": true,
+  "mlruns_unchanged": true
+}

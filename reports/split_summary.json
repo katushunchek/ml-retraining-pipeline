@@ -1,0 +1,91 @@
+{
+  "source": "data/raw/breast_cancer.csv",
+  "random_state": 42,
+  "test_size": 0.2,
+  "stratify": "исходный target scikit-learn до перекодировки",
+  "raw_target_encoding": {
+    "0": "malignant",
+    "1": "benign"
+  },
+  "model_target_encoding": {
+    "1": "malignant",
+    "0": "benign"
+  },
+  "label_mapping": "исходный 0 (malignant) -> 1; исходный 1 (benign) -> 0",
+  "id_column": "row_id",
+  "target_column": "target",
+  "model_feature_columns": [
+    "mean radius",
+    "mean texture",
+    "mean perimeter",
+    "mean area",
+    "mean smoothness",
+    "mean compactness",
+    "mean concavity",
+    "mean concave points",
+    "mean symmetry",
+    "mean fractal dimension",
+    "radius error",
+    "texture error",
+    "perimeter error",
+    "area error",
+    "smoothness error",
+    "compactness error",
+    "concavity error",
+    "concave points error",
+    "symmetry error",
+    "fractal dimension error",
+    "worst radius",
+    "worst texture",
+    "worst perimeter",
+    "worst area",
+    "worst smoothness",
+    "worst compactness",
+    "worst concavity",
+    "worst concave points",
+    "worst symmetry",
+    "worst fractal dimension"
+  ],
+  "excluded_from_model_features": [
+    "row_id",
+    "target"
+  ],
+  "splits": {
+    "reference": {
+      "path": "data/splits/reference.csv",
+      "rows": 455,
+      "purpose": "обучение PyCaret и эталон распределения для PSI",
+      "class_counts": {
+        "0": 285,
+        "1": 170
+      }
+    },
+    "holdout": {
+      "path": "data/splits/holdout.csv",
+      "rows": 114,
+      "purpose": "независимая оценка и A/B-тест; не используется в обучении и drift",
+      "class_counts": {
+        "0": 72,
+        "1": 42
+      }
+    },
+    "current": {
+      "path": "data/processed/current.csv",
+      "rows": 455,
+      "purpose": "точная копия reference; основа будущих сценариев drift",
+      "identical_to_reference": true,
+      "class_counts": {
+        "0": 285,
+        "1": 170
+      }
+    }
+  },
+  "checks": {
+    "row_id_overlap": 0,
+    "missing_row_ids": 0,
+    "extra_row_ids": 0,
+    "duplicate_row_ids": 0,
+    "missing_values": 0,
+    "model_feature_count": 30
+  }
+}

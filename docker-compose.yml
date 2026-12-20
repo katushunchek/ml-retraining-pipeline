@@ -1,0 +1,92 @@
+# Полный режим на linux/arm64. SequentialExecutor, SQLite, без PostgreSQL/Redis/Celery.
+# С хоста macOS MLflow публикуется на 5001: порт 5000 занят ControlCenter.
+# Перед запуском: export HOST_PROJECT_ROOT="$(pwd)"
+# Для интеграционных прогонов Registry монтируется демонстрационная копия mlflow_demo.
+
+name: ml-retraining-pipeline
+
+services:
+  mlflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/arm64
+    command: >
+      python -m mlflow server
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000
+    ports:
+      - "127.0.0.1:5001:5000"
+    volumes:
+      - ${MLFLOW_STORE:-./mlflow_demo}:/mlflow
+    environment:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    platform: linux/arm64
+    image: ml-retraining-pipeline:local
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+    volumes:
+      - ./src:/opt/project/src
+      - ./data:/opt/project/data
+      - ./reports:/opt/project/reports
+      - ./configs:/opt/project/configs
+      - ./models:/opt/project/models
+      - ./logs:/opt/project/logs
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    mem_limit: 3g
+    profiles:
+      - tools
+
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    platform: linux/arm64
+    image: ml-retraining-airflow:local
+    user: "0:0"
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "true"
+      HOST_PROJECT_ROOT: ${HOST_PROJECT_ROOT}
+      PIPELINE_IMAGE: ml-retraining-pipeline:local
+      DOCKER_NETWORK: ml-retraining-pipeline_default
+      MLFLOW_TRAINING_URI: http://mlflow:5000
+      PYTHONPATH: /opt/project/src
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/project/src
+      - ./data:/opt/project/data
+      - ./reports:/opt/project/reports
+      - ./configs:/opt/project/configs
+      - ./airflow:/opt/airflow
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    mem_limit: 2g
+    command: airflow standalone

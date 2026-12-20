@@ -1,0 +1,7 @@
+Model,Accuracy,AUC,Recall,Prec.,F1,Kappa,MCC,TT (Sec)
+Light Gradient Boosting Machine,0.9616,0.9926,0.9484,0.9492,0.9487,0.9181,0.9182,0.022
+Random Forest Classifier,0.9588,0.9906,0.941,0.9502,0.945,0.9121,0.9128,0.044
+Gradient Boosting Classifier,0.9506,0.9876,0.9262,0.9444,0.9328,0.8938,0.8966,0.124
+Naive Bayes,0.9451,0.9893,0.9116,0.9385,0.9244,0.8813,0.882,0.006
+Logistic Regression,0.9313,0.9868,0.9048,0.9133,0.908,0.8533,0.8544,0.03
+Decision Tree Classifier,0.9121,0.9045,0.8746,0.8883,0.8806,0.8111,0.8121,0.008

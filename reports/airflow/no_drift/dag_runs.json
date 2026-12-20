@@ -1,0 +1,7 @@
+[2026-12-20T21:21:49.300+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.schemas
+[2026-12-20T21:21:49.301+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.tables
+[2026-12-20T21:21:49.301+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.types
+[2026-12-20T21:21:49.301+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.constraints
+[2026-12-20T21:21:49.301+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.defaults
+[2026-12-20T21:21:49.301+0000] {plugins.py:37} INFO - setup plugin alembic.autogenerate.comments
+[{"dag_id": "drift_retraining", "run_id": "scheduled__2026-12-19T06:00:00+00:00", "state": "success", "execution_date": "2026-12-19T06:00:00+00:00", "start_date": "2026-12-20T21:21:18.963231+00:00", "end_date": "2026-12-20T21:21:24.572292+00:00"}]

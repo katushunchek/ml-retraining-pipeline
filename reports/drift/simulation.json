@@ -1,0 +1,38 @@
+{
+  "kind": "synthetic_feature_shift",
+  "concept_drift_claimed": false,
+  "seed": 42,
+  "mode": "add",
+  "std_multiplier": 1.0,
+  "applied": [
+    {
+      "feature": "mean radius",
+      "mode": "add",
+      "magnitude": 3.4955321235941823
+    },
+    {
+      "feature": "mean texture",
+      "mode": "add",
+      "magnitude": 4.400447138909897
+    },
+    {
+      "feature": "mean perimeter",
+      "mode": "add",
+      "magnitude": 24.122678706966127
+    },
+    {
+      "feature": "mean area",
+      "mode": "add",
+      "magnitude": 344.5652953047691
+    }
+  ],
+  "baseline_copy": "data/processed/current_baseline.csv",
+  "drift_copy": "data/processed/current_drift.csv",
+  "psi_max": 4.852932019668572,
+  "psi_mean": 0.39130629893675883,
+  "status": "significant",
+  "retrain": true,
+  "holdout_used": false,
+  "labels_unchanged": true,
+  "applied_to_current": true
+}

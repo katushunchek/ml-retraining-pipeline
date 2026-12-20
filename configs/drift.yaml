@@ -1,0 +1,15 @@
+# Синтетический сдвиг текущей партии. Величина задана до измерения PSI.
+# Это имитация сдвига признаков, не доказанный concept drift.
+# Holdout в симуляцию не входит. Исходный current.csv сохраняется отдельно.
+seed: 42
+mode: add
+std_multiplier: 1.0
+features:
+  - mean radius
+  - mean texture
+  - mean perimeter
+  - mean area
+source_current: data/processed/current.csv
+baseline_copy: data/processed/current_baseline.csv
+drift_copy: data/processed/current_drift.csv
+reference: data/splits/reference.csv

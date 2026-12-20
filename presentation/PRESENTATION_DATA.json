@@ -1,0 +1,33 @@
+{
+  "github": "https://github.com/katushunchek/ml-retraining-pipeline",
+  "presentation_ready": false,
+  "decision": "KEEP_PRODUCTION",
+  "psi_no_drift": 0.0,
+  "psi_drift": 4.852932019668572,
+  "threshold": 0.2,
+  "no_drift_run_id": "manual_no_drift_20261221",
+  "drift_run_id": "manual_drift_pipeline_20261221",
+  "pycaret_best": "LightGBM",
+  "pycaret_cv_recall": 0.9484,
+  "dummy_recall": 0.0,
+  "registry_demo": {"1": "Archived", "2": "Production", "3": "Archived", "4": "Staging"},
+  "holdout_n": 114,
+  "production_holdout": {"recall": 0.9285714285714286, "precision": 0.975, "accuracy": 0.9649122807017544, "f1": 0.9512195121951219, "roc_auc": 0.9947089947089947, "fp": 1, "fn": 3},
+  "staging_holdout": {"recall": 0.9047619047619048, "precision": 0.95, "accuracy": 0.9473684210526315, "f1": 0.926829268292683, "roc_auc": 0.9940476190476191, "fp": 2, "fn": 4},
+  "mcnemar_positive": {"discordant": 1, "p_value": 1.0, "significance_claimed": false},
+  "pytest_passed": 58,
+  "concept_drift_claimed": false,
+  "screenshots": [
+    "presentation/screenshots/airflow_graph.png",
+    "presentation/screenshots/airflow_grid.png",
+    "presentation/screenshots/airflow_no_drift_run.png",
+    "presentation/screenshots/airflow_drift_run.png",
+    "presentation/screenshots/airflow_retrain_log.png",
+    "presentation/screenshots/mlflow_experiment_retrain.png",
+    "presentation/screenshots/mlflow_run_candidate_gate_v4.png",
+    "presentation/screenshots/mlflow_registry_versions.png",
+    "presentation/screenshots/mlflow_registry_version2.png",
+    "presentation/screenshots/mlflow_registry_version4.png",
+    "presentation/screenshots/flask_health.png"
+  ]
+}

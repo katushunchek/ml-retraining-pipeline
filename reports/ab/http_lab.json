@@ -1,0 +1,1460 @@
+{
+  "health": {
+    "production_estimator": "LogisticRegression",
+    "production_version": "2",
+    "staging_available": true,
+    "staging_estimator": "LGBMClassifier",
+    "staging_version": "4",
+    "status": "ok"
+  },
+  "invalid": [
+    {
+      "case": "not_json",
+      "status": 400,
+      "body": {
+        "error": "Ожидался JSON-объект"
+      }
+    },
+    {
+      "case": "missing_features",
+      "status": 400,
+      "body": {
+        "error": "Поле features должно быть объектом с 30 признаками"
+      }
+    },
+    {
+      "case": "non_numeric",
+      "status": 400,
+      "body": {
+        "error": "Признак mean radius должен быть числом"
+      }
+    },
+    {
+      "case": "extra",
+      "status": 400,
+      "body": {
+        "error": "Лишние поля признаков: extra"
+      }
+    },
+    {
+      "case": "nan",
+      "status": 400,
+      "body": {
+        "error": "Признак mean radius должен быть конечным числом"
+      }
+    },
+    {
+      "case": "inf",
+      "status": 400,
+      "body": {
+        "error": "Признак mean radius должен быть конечным числом"
+      }
+    }
+  ],
+  "routing": [
+    {
+      "share": 0.5,
+      "n": 114,
+      "counts": {
+        "A": 63,
+        "B": 51
+      },
+      "observed_b": 0.4473684210526316,
+      "repeat_same_model": true,
+      "versions": [
+        [
+          "A",
+          "2",
+          "Production"
+        ],
+        [
+          "B",
+          "4",
+          "Staging"
+        ]
+      ],
+      "sample_response": {
+        "bucket": 60,
+        "model": "A",
+        "model_name": "breast_cancer_classifier",
+        "model_version": "2",
+        "prediction": 1,
+        "probability": 0.9999999999999998,
+        "request_id": "routing-0.5-0",
+        "request_kind": "routing",
+        "stage": "Production",
+        "staging_fallback": false
+      }
+    },
+    {
+      "share": 0.3,
+      "n": 114,
+      "counts": {
+        "A": 82,
+        "B": 32
+      },
+      "observed_b": 0.2807017543859649,
+      "repeat_same_model": true,
+      "versions": [
+        [
+          "A",
+          "2",
+          "Production"
+        ],
+        [
+          "B",
+          "4",
+          "Staging"
+        ]
+      ],
+      "sample_response": {
+        "bucket": 32,
+        "model": "A",
+        "model_name": "breast_cancer_classifier",
+        "model_version": "2",
+        "prediction": 1,
+        "probability": 0.9999999999999998,
+        "request_id": "routing-0.3-0",
+        "request_kind": "routing",
+        "stage": "Production",
+        "staging_fallback": false
+      }
+    },
+    {
+      "share": 0.0,
+      "n": 114,
+      "counts": {
+        "A": 114,
+        "B": 0
+      },
+      "observed_b": 0.0,
+      "repeat_same_model": true,
+      "versions": [
+        [
+          "A",
+          "2",
+          "Production"
+        ]
+      ],
+      "sample_response": {
+        "bucket": 42,
+        "model": "A",
+        "model_name": "breast_cancer_classifier",
+        "model_version": "2",
+        "prediction": 1,
+        "probability": 0.9999999999999998,
+        "request_id": "routing-0.0-0",
+        "request_kind": "routing",
+        "stage": "Production",
+        "staging_fallback": false
+      }
+    }
+  ],
+  "rollback": {
+    "share": 0.0,
+    "n": 20,
+    "all_a": true,
+    "sample": {
+      "bucket": 78,
+      "model": "A",
+      "model_name": "breast_cancer_classifier",
+      "model_version": "2",
+      "prediction": 1,
+      "probability": 0.9999999999999998,
+      "request_id": "rollback-0",
+      "request_kind": "rollback",
+      "stage": "Production",
+      "staging_fallback": false
+    }
+  },
+  "http_holdout": {
+    "n": 114,
+    "independent_rows": 114,
+    "repeated": false,
+    "counts": {
+      "A": 62,
+      "B": 52
+    },
+    "share_b": 0.45614035087719296,
+    "rows": [
+      {
+        "row_id": 1,
+        "target": 1,
+        "request_id": "evaluation-holdout-1",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9999223786881793,
+        "bucket": 91
+      },
+      {
+        "row_id": 14,
+        "target": 1,
+        "request_id": "evaluation-holdout-14",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9641713557434085,
+        "bucket": 79
+      },
+      {
+        "row_id": 20,
+        "target": 0,
+        "request_id": "evaluation-holdout-20",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 5.511222507674831e-05,
+        "bucket": 19
+      },
+      {
+        "row_id": 23,
+        "target": 1,
+        "request_id": "evaluation-holdout-23",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.999999999986213,
+        "bucket": 54
+      },
+      {
+        "row_id": 24,
+        "target": 1,
+        "request_id": "evaluation-holdout-24",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9999999999999722,
+        "bucket": 55
+      },
+      {
+        "row_id": 41,
+        "target": 1,
+        "request_id": "evaluation-holdout-41",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.285869384139089,
+        "bucket": 50
+      },
+      {
+        "row_id": 51,
+        "target": 0,
+        "request_id": "evaluation-holdout-51",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.0023435598656552574,
+        "bucket": 59
+      },
+      {
+        "row_id": 64,
+        "target": 1,
+        "request_id": "evaluation-holdout-64",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.996776102249995,
+        "bucket": 70
+      },
+      {
+        "row_id": 70,
+        "target": 1,
+        "request_id": "evaluation-holdout-70",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9999132387613785,
+        "bucket": 31
+      },
+      {
+        "row_id": 73,
+        "target": 1,
+        "request_id": "evaluation-holdout-73",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 0.013950774167599768,
+        "bucket": 9
+      },
+      {
+        "row_id": 77,
+        "target": 1,
+        "request_id": "evaluation-holdout-77",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9999999999258145,
+        "bucket": 72
+      },
+      {
+        "row_id": 83,
+        "target": 1,
+        "request_id": "evaluation-holdout-83",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9999510976922653,
+        "bucket": 26
+      },
+      {
+        "row_id": 85,
+        "target": 1,
+        "request_id": "evaluation-holdout-85",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9999975891955346,
+        "bucket": 66
+      },
+      {
+        "row_id": 95,
+        "target": 1,
+        "request_id": "evaluation-holdout-95",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.999998289496586,
+        "bucket": 66
+      },
+      {
+        "row_id": 102,
+        "target": 0,
+        "request_id": "evaluation-holdout-102",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 8.398383618914631e-05,
+        "bucket": 49
+      },
+      {
+        "row_id": 104,
+        "target": 0,
+        "request_id": "evaluation-holdout-104",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 1.7591643425472215e-05,
+        "bucket": 4
+      },
+      {
+        "row_id": 121,
+        "target": 1,
+        "request_id": "evaluation-holdout-121",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9991625791109173,
+        "bucket": 24
+      },
+      {
+        "row_id": 127,
+        "target": 1,
+        "request_id": "evaluation-holdout-127",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9997442764883855,
+        "bucket": 80
+      },
+      {
+        "row_id": 128,
+        "target": 0,
+        "request_id": "evaluation-holdout-128",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.1918017661164508,
+        "bucket": 93
+      },
+      {
+        "row_id": 140,
+        "target": 0,
+        "request_id": "evaluation-holdout-140",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 1.1128288555099593e-06,
+        "bucket": 81
+      },
+      {
+        "row_id": 150,
+        "target": 0,
+        "request_id": "evaluation-holdout-150",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.007996911548175702,
+        "bucket": 53
+      },
+      {
+        "row_id": 158,
+        "target": 0,
+        "request_id": "evaluation-holdout-158",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 1.824449384430538e-05,
+        "bucket": 45
+      },
+      {
+        "row_id": 167,
+        "target": 1,
+        "request_id": "evaluation-holdout-167",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9994260259910185,
+        "bucket": 88
+      },
+      {
+        "row_id": 168,
+        "target": 1,
+        "request_id": "evaluation-holdout-168",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9999999998367468,
+        "bucket": 52
+      },
+      {
+        "row_id": 180,
+        "target": 1,
+        "request_id": "evaluation-holdout-180",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9999999993544251,
+        "bucket": 66
+      },
+      {
+        "row_id": 194,
+        "target": 1,
+        "request_id": "evaluation-holdout-194",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9803262095793086,
+        "bucket": 5
+      },
+      {
+        "row_id": 198,
+        "target": 1,
+        "request_id": "evaluation-holdout-198",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9999981335945443,
+        "bucket": 54
+      },
+      {
+        "row_id": 199,
+        "target": 1,
+        "request_id": "evaluation-holdout-199",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9995421604689105,
+        "bucket": 27
+      },
+      {
+        "row_id": 200,
+        "target": 0,
+        "request_id": "evaluation-holdout-200",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.07170845013180949,
+        "bucket": 58
+      },
+      {
+        "row_id": 203,
+        "target": 1,
+        "request_id": "evaluation-holdout-203",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9999997646342008,
+        "bucket": 65
+      },
+      {
+        "row_id": 204,
+        "target": 0,
+        "request_id": "evaluation-holdout-204",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 0.008130163492689347,
+        "bucket": 12
+      },
+      {
+        "row_id": 205,
+        "target": 1,
+        "request_id": "evaluation-holdout-205",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.7007074052921739,
+        "bucket": 19
+      },
+      {
+        "row_id": 206,
+        "target": 0,
+        "request_id": "evaluation-holdout-206",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 2.2869381156840117e-05,
+        "bucket": 30
+      },
+      {
+        "row_id": 217,
+        "target": 0,
+        "request_id": "evaluation-holdout-217",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 6.862211188190278e-05,
+        "bucket": 52
+      },
+      {
+        "row_id": 223,
+        "target": 1,
+        "request_id": "evaluation-holdout-223",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.995006421641685,
+        "bucket": 73
+      },
+      {
+        "row_id": 228,
+        "target": 0,
+        "request_id": "evaluation-holdout-228",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.04543211915847139,
+        "bucket": 99
+      },
+      {
+        "row_id": 231,
+        "target": 0,
+        "request_id": "evaluation-holdout-231",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.0012922819599691616,
+        "bucket": 92
+      },
+      {
+        "row_id": 235,
+        "target": 0,
+        "request_id": "evaluation-holdout-235",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.04573952401739446,
+        "bucket": 79
+      },
+      {
+        "row_id": 237,
+        "target": 1,
+        "request_id": "evaluation-holdout-237",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.999840605908251,
+        "bucket": 71
+      },
+      {
+        "row_id": 242,
+        "target": 0,
+        "request_id": "evaluation-holdout-242",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.008459039413144933,
+        "bucket": 90
+      },
+      {
+        "row_id": 246,
+        "target": 0,
+        "request_id": "evaluation-holdout-246",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 3.066824814972511e-05,
+        "bucket": 8
+      },
+      {
+        "row_id": 247,
+        "target": 0,
+        "request_id": "evaluation-holdout-247",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 0.0006263689313310267,
+        "bucket": 32
+      },
+      {
+        "row_id": 256,
+        "target": 1,
+        "request_id": "evaluation-holdout-256",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9999707222915367,
+        "bucket": 30
+      },
+      {
+        "row_id": 257,
+        "target": 1,
+        "request_id": "evaluation-holdout-257",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9990141763445136,
+        "bucket": 99
+      },
+      {
+        "row_id": 261,
+        "target": 1,
+        "request_id": "evaluation-holdout-261",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9680046163474131,
+        "bucket": 66
+      },
+      {
+        "row_id": 266,
+        "target": 0,
+        "request_id": "evaluation-holdout-266",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.0002647067570521307,
+        "bucket": 79
+      },
+      {
+        "row_id": 267,
+        "target": 0,
+        "request_id": "evaluation-holdout-267",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 3.487429721815027e-05,
+        "bucket": 10
+      },
+      {
+        "row_id": 269,
+        "target": 0,
+        "request_id": "evaluation-holdout-269",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 1.8436667810305577e-05,
+        "bucket": 25
+      },
+      {
+        "row_id": 275,
+        "target": 0,
+        "request_id": "evaluation-holdout-275",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 0.00023136121538792952,
+        "bucket": 26
+      },
+      {
+        "row_id": 284,
+        "target": 0,
+        "request_id": "evaluation-holdout-284",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.0011681446851803806,
+        "bucket": 79
+      },
+      {
+        "row_id": 288,
+        "target": 0,
+        "request_id": "evaluation-holdout-288",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.0006599162688224598,
+        "bucket": 89
+      },
+      {
+        "row_id": 291,
+        "target": 0,
+        "request_id": "evaluation-holdout-291",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.17470984407409926,
+        "bucket": 53
+      },
+      {
+        "row_id": 292,
+        "target": 0,
+        "request_id": "evaluation-holdout-292",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.0013361420508701228,
+        "bucket": 67
+      },
+      {
+        "row_id": 295,
+        "target": 0,
+        "request_id": "evaluation-holdout-295",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 4.926192386015107e-05,
+        "bucket": 45
+      },
+      {
+        "row_id": 296,
+        "target": 0,
+        "request_id": "evaluation-holdout-296",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 1.527114821846417e-06,
+        "bucket": 84
+      },
+      {
+        "row_id": 298,
+        "target": 0,
+        "request_id": "evaluation-holdout-298",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.07644905954525237,
+        "bucket": 93
+      },
+      {
+        "row_id": 307,
+        "target": 0,
+        "request_id": "evaluation-holdout-307",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 2.5567424062871845e-05,
+        "bucket": 25
+      },
+      {
+        "row_id": 308,
+        "target": 0,
+        "request_id": "evaluation-holdout-308",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.0008452928033118211,
+        "bucket": 60
+      },
+      {
+        "row_id": 310,
+        "target": 0,
+        "request_id": "evaluation-holdout-310",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.0003497902169566915,
+        "bucket": 96
+      },
+      {
+        "row_id": 316,
+        "target": 0,
+        "request_id": "evaluation-holdout-316",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 2.671778852085373e-05,
+        "bucket": 82
+      },
+      {
+        "row_id": 321,
+        "target": 1,
+        "request_id": "evaluation-holdout-321",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9395700607990735,
+        "bucket": 16
+      },
+      {
+        "row_id": 328,
+        "target": 1,
+        "request_id": "evaluation-holdout-328",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9988603387063351,
+        "bucket": 88
+      },
+      {
+        "row_id": 340,
+        "target": 0,
+        "request_id": "evaluation-holdout-340",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 0.0008870360804044714,
+        "bucket": 31
+      },
+      {
+        "row_id": 343,
+        "target": 1,
+        "request_id": "evaluation-holdout-343",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9999491217925562,
+        "bucket": 17
+      },
+      {
+        "row_id": 344,
+        "target": 0,
+        "request_id": "evaluation-holdout-344",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.0003651995404589112,
+        "bucket": 58
+      },
+      {
+        "row_id": 353,
+        "target": 1,
+        "request_id": "evaluation-holdout-353",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9999110399482872,
+        "bucket": 0
+      },
+      {
+        "row_id": 354,
+        "target": 0,
+        "request_id": "evaluation-holdout-354",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 1.4447680046257248e-05,
+        "bucket": 48
+      },
+      {
+        "row_id": 358,
+        "target": 0,
+        "request_id": "evaluation-holdout-358",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 1.812529243275529e-05,
+        "bucket": 12
+      },
+      {
+        "row_id": 359,
+        "target": 0,
+        "request_id": "evaluation-holdout-359",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.0003510176237531116,
+        "bucket": 84
+      },
+      {
+        "row_id": 361,
+        "target": 0,
+        "request_id": "evaluation-holdout-361",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 4.772881584916824e-05,
+        "bucket": 8
+      },
+      {
+        "row_id": 363,
+        "target": 0,
+        "request_id": "evaluation-holdout-363",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.5982551258914691,
+        "bucket": 22
+      },
+      {
+        "row_id": 375,
+        "target": 0,
+        "request_id": "evaluation-holdout-375",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 0.005704669297701536,
+        "bucket": 18
+      },
+      {
+        "row_id": 385,
+        "target": 1,
+        "request_id": "evaluation-holdout-385",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.11027988971153829,
+        "bucket": 85
+      },
+      {
+        "row_id": 399,
+        "target": 0,
+        "request_id": "evaluation-holdout-399",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.0038547258696699266,
+        "bucket": 58
+      },
+      {
+        "row_id": 406,
+        "target": 0,
+        "request_id": "evaluation-holdout-406",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.8188387882118457,
+        "bucket": 31
+      },
+      {
+        "row_id": 408,
+        "target": 1,
+        "request_id": "evaluation-holdout-408",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9971574687541565,
+        "bucket": 64
+      },
+      {
+        "row_id": 415,
+        "target": 0,
+        "request_id": "evaluation-holdout-415",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.002785207513498658,
+        "bucket": 60
+      },
+      {
+        "row_id": 417,
+        "target": 1,
+        "request_id": "evaluation-holdout-417",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9999999999999987,
+        "bucket": 92
+      },
+      {
+        "row_id": 423,
+        "target": 0,
+        "request_id": "evaluation-holdout-423",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 0.00024341652569589772,
+        "bucket": 47
+      },
+      {
+        "row_id": 428,
+        "target": 0,
+        "request_id": "evaluation-holdout-428",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 1.1872639638605204e-05,
+        "bucket": 96
+      },
+      {
+        "row_id": 431,
+        "target": 0,
+        "request_id": "evaluation-holdout-431",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 1.9316105292907988e-05,
+        "bucket": 18
+      },
+      {
+        "row_id": 433,
+        "target": 1,
+        "request_id": "evaluation-holdout-433",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9999574024723898,
+        "bucket": 18
+      },
+      {
+        "row_id": 434,
+        "target": 0,
+        "request_id": "evaluation-holdout-434",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 3.2279802903268604e-05,
+        "bucket": 21
+      },
+      {
+        "row_id": 439,
+        "target": 0,
+        "request_id": "evaluation-holdout-439",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.001028625728487893,
+        "bucket": 59
+      },
+      {
+        "row_id": 445,
+        "target": 0,
+        "request_id": "evaluation-holdout-445",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 3.221612062719566e-05,
+        "bucket": 19
+      },
+      {
+        "row_id": 452,
+        "target": 0,
+        "request_id": "evaluation-holdout-452",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.014284993163918215,
+        "bucket": 99
+      },
+      {
+        "row_id": 461,
+        "target": 1,
+        "request_id": "evaluation-holdout-461",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 1.0,
+        "bucket": 91
+      },
+      {
+        "row_id": 464,
+        "target": 0,
+        "request_id": "evaluation-holdout-464",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 7.360589603403863e-05,
+        "bucket": 20
+      },
+      {
+        "row_id": 467,
+        "target": 0,
+        "request_id": "evaluation-holdout-467",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 4.368928104694383e-05,
+        "bucket": 23
+      },
+      {
+        "row_id": 468,
+        "target": 1,
+        "request_id": "evaluation-holdout-468",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9999999771502649,
+        "bucket": 61
+      },
+      {
+        "row_id": 483,
+        "target": 0,
+        "request_id": "evaluation-holdout-483",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.010391343511634647,
+        "bucket": 73
+      },
+      {
+        "row_id": 488,
+        "target": 0,
+        "request_id": "evaluation-holdout-488",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.0034825026050435614,
+        "bucket": 60
+      },
+      {
+        "row_id": 495,
+        "target": 0,
+        "request_id": "evaluation-holdout-495",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.052328619069062034,
+        "bucket": 89
+      },
+      {
+        "row_id": 496,
+        "target": 0,
+        "request_id": "evaluation-holdout-496",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.028289229600131936,
+        "bucket": 59
+      },
+      {
+        "row_id": 501,
+        "target": 1,
+        "request_id": "evaluation-holdout-501",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9993006736120025,
+        "bucket": 42
+      },
+      {
+        "row_id": 504,
+        "target": 0,
+        "request_id": "evaluation-holdout-504",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 0.0017368295767438468,
+        "bucket": 27
+      },
+      {
+        "row_id": 507,
+        "target": 0,
+        "request_id": "evaluation-holdout-507",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 8.885817428553373e-05,
+        "bucket": 13
+      },
+      {
+        "row_id": 516,
+        "target": 1,
+        "request_id": "evaluation-holdout-516",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9993406892678062,
+        "bucket": 49
+      },
+      {
+        "row_id": 518,
+        "target": 0,
+        "request_id": "evaluation-holdout-518",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 0.005457745648485892,
+        "bucket": 40
+      },
+      {
+        "row_id": 519,
+        "target": 0,
+        "request_id": "evaluation-holdout-519",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 0.0006964018760713859,
+        "bucket": 44
+      },
+      {
+        "row_id": 523,
+        "target": 0,
+        "request_id": "evaluation-holdout-523",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 0.004757538121645556,
+        "bucket": 25
+      },
+      {
+        "row_id": 526,
+        "target": 0,
+        "request_id": "evaluation-holdout-526",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.13009742912339167,
+        "bucket": 74
+      },
+      {
+        "row_id": 527,
+        "target": 0,
+        "request_id": "evaluation-holdout-527",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 3.1136419920414055e-05,
+        "bucket": 22
+      },
+      {
+        "row_id": 528,
+        "target": 0,
+        "request_id": "evaluation-holdout-528",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.0003591077778638866,
+        "bucket": 58
+      },
+      {
+        "row_id": 535,
+        "target": 1,
+        "request_id": "evaluation-holdout-535",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 1,
+        "probability": 0.9999987947508664,
+        "bucket": 89
+      },
+      {
+        "row_id": 537,
+        "target": 0,
+        "request_id": "evaluation-holdout-537",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 0.01905092387229306,
+        "bucket": 79
+      },
+      {
+        "row_id": 540,
+        "target": 0,
+        "request_id": "evaluation-holdout-540",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 1.591278065927859e-05,
+        "bucket": 4
+      },
+      {
+        "row_id": 541,
+        "target": 0,
+        "request_id": "evaluation-holdout-541",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 0.040243956261633025,
+        "bucket": 18
+      },
+      {
+        "row_id": 542,
+        "target": 0,
+        "request_id": "evaluation-holdout-542",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 0.004415527189121917,
+        "bucket": 8
+      },
+      {
+        "row_id": 549,
+        "target": 0,
+        "request_id": "evaluation-holdout-549",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 0,
+        "probability": 4.62320970954061e-05,
+        "bucket": 37
+      },
+      {
+        "row_id": 553,
+        "target": 0,
+        "request_id": "evaluation-holdout-553",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 1.8005158142300704e-06,
+        "bucket": 62
+      },
+      {
+        "row_id": 564,
+        "target": 1,
+        "request_id": "evaluation-holdout-564",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9999371849786108,
+        "bucket": 17
+      },
+      {
+        "row_id": 567,
+        "target": 1,
+        "request_id": "evaluation-holdout-567",
+        "model": "B",
+        "model_version": "4",
+        "stage": "Staging",
+        "prediction": 1,
+        "probability": 0.9999739054479581,
+        "bucket": 31
+      },
+      {
+        "row_id": 568,
+        "target": 0,
+        "request_id": "evaluation-holdout-568",
+        "model": "A",
+        "model_version": "2",
+        "stage": "Production",
+        "prediction": 0,
+        "probability": 2.366059308150154e-06,
+        "bucket": 75
+      }
+    ]
+  },
+  "smoke": {
+    "bucket": 56,
+    "model": "A",
+    "model_name": "breast_cancer_classifier",
+    "model_version": "2",
+    "prediction": 1,
+    "probability": 0.9999999999999998,
+    "request_id": "smoke-1",
+    "request_kind": "smoke",
+    "stage": "Production",
+    "staging_fallback": false
+  },
+  "demo": {
+    "bucket": 36,
+    "model": "B",
+    "model_name": "breast_cancer_classifier",
+    "model_version": "4",
+    "prediction": 1,
+    "probability": 0.9991662800356164,
+    "request_id": "demo-1",
+    "request_kind": "demo",
+    "stage": "Staging",
+    "staging_fallback": false
+  }
+}

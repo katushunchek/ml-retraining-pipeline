@@ -1,0 +1,76 @@
+{
+  "n": 114,
+  "class_counts": {
+    "0": 72,
+    "1": 42
+  },
+  "production": {
+    "n": 114,
+    "recall": 0.9285714285714286,
+    "precision": 0.975,
+    "accuracy": 0.9649122807017544,
+    "f1": 0.9512195121951219,
+    "roc_auc": 0.9947089947089947,
+    "confusion_matrix": [
+      [
+        71,
+        1
+      ],
+      [
+        3,
+        39
+      ]
+    ]
+  },
+  "staging": {
+    "n": 114,
+    "recall": 0.9285714285714286,
+    "precision": 0.9512195121951219,
+    "accuracy": 0.956140350877193,
+    "f1": 0.9397590361445783,
+    "roc_auc": 0.9904100529100528,
+    "confusion_matrix": [
+      [
+        70,
+        2
+      ],
+      [
+        3,
+        39
+      ]
+    ]
+  },
+  "metric_differences": {
+    "recall": 0.0,
+    "precision": -0.02378048780487807,
+    "accuracy": -0.00877192982456143,
+    "f1": -0.011460476050543567,
+    "roc_auc": -0.004298941798941858
+  },
+  "mcnemar": {
+    "n": 114,
+    "a_only_correct": 2,
+    "b_only_correct": 1,
+    "discordant": 3,
+    "p_value": 1.0,
+    "favors": "A",
+    "significance_claimed": false,
+    "reason": "Несогласных пар меньше 25 или выборка короче 30: p-value показан, значимость не заявляется"
+  },
+  "promotion": {
+    "promote": false,
+    "reason": "Несогласных пар меньше 25 или выборка короче 30: p-value показан, значимость не заявляется"
+  },
+  "production_changed": false,
+  "holdout_used_for_training": false,
+  "holdout_used_for_psi": false,
+  "source": {
+    "production_file": "models/logistic_regression_baseline.pkl",
+    "staging_file": "models/breast_cancer_reference.pkl",
+    "holdout": "data/splits/holdout.csv",
+    "registry_versions_unchanged_expected": {
+      "1": "Staging",
+      "2": "Production"
+    }
+  }
+}

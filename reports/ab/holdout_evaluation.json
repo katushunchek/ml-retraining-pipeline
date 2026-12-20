@@ -1,0 +1,91 @@
+{
+  "n": 114,
+  "class_counts": {
+    "0": 72,
+    "1": 42
+  },
+  "production": {
+    "n": 114,
+    "recall": 0.9285714285714286,
+    "precision": 0.975,
+    "accuracy": 0.9649122807017544,
+    "f1": 0.9512195121951219,
+    "roc_auc": 0.9947089947089947,
+    "confusion_matrix": [
+      [
+        71,
+        1
+      ],
+      [
+        3,
+        39
+      ]
+    ]
+  },
+  "staging": {
+    "n": 114,
+    "recall": 0.9047619047619048,
+    "precision": 0.95,
+    "accuracy": 0.9473684210526315,
+    "f1": 0.926829268292683,
+    "roc_auc": 0.9940476190476191,
+    "confusion_matrix": [
+      [
+        70,
+        2
+      ],
+      [
+        4,
+        38
+      ]
+    ]
+  },
+  "metric_differences": {
+    "recall": -0.023809523809523836,
+    "precision": -0.025000000000000022,
+    "accuracy": -0.01754385964912286,
+    "f1": -0.024390243902438935,
+    "roc_auc": -0.000661375661375585
+  },
+  "mcnemar": {
+    "n": 42,
+    "a_only_correct": 1,
+    "b_only_correct": 0,
+    "discordant": 1,
+    "p_value": 1.0,
+    "favors": "A",
+    "significance_claimed": false,
+    "reason": "Несогласных пар меньше 25 или выборка короче 30: p-value показан, значимость не заявляется",
+    "subset": "positive_class",
+    "positive_n": 42
+  },
+  "mcnemar_all_rows": {
+    "n": 114,
+    "a_only_correct": 3,
+    "b_only_correct": 1,
+    "discordant": 4,
+    "p_value": 0.625,
+    "favors": "A",
+    "significance_claimed": false,
+    "reason": "Несогласных пар меньше 25 или выборка короче 30: p-value показан, значимость не заявляется"
+  },
+  "promotion": {
+    "promote": false,
+    "decision": "KEEP_PRODUCTION",
+    "reason": "Несогласных пар меньше 25 или выборка короче 30: p-value показан, значимость не заявляется"
+  },
+  "decision": "KEEP_PRODUCTION",
+  "production_changed": false,
+  "holdout_used_for_training": false,
+  "holdout_used_for_psi": false,
+  "source": {
+    "tracking_uri": "http://127.0.0.1:5001",
+    "holdout": "data/splits/holdout.csv",
+    "production_version": "2",
+    "staging_version": "4",
+    "production_estimator": "LogisticRegression",
+    "staging_estimator": "LGBMClassifier",
+    "independent_rows": 114,
+    "repeated_rows_counted_as_new_sample": false
+  }
+}

@@ -1,0 +1,21 @@
+# Параметры обучения на reference.csv. Holdout сюда не входит.
+session_id: 42
+target: target
+positive_class: 1
+positive_label: malignant
+fold: 5
+fold_strategy: stratifiedkfold
+train_size: 0.8
+sort_metric: Recall
+n_jobs: 1
+include_models:
+  - lr
+  - dt
+  - rf
+  - gbc
+  - nb
+  - lightgbm
+experiment_name: breast_cancer_reference
+model_path: models/breast_cancer_reference
+reference_path: data/splits/reference.csv
+id_column: row_id

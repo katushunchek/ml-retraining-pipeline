@@ -1,0 +1,31 @@
+psi,status,bins,zero_bin_smoothed,reference_rows,current_rows,feature,ks_statistic,ks_pvalue,mean_shift,median_shift
+0.0,no_drift,10,False,455,455,mean radius,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,mean texture,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,mean perimeter,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,mean area,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,mean smoothness,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,mean compactness,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,mean concavity,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,mean concave points,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,mean symmetry,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,mean fractal dimension,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,radius error,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,texture error,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,perimeter error,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,area error,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,smoothness error,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,compactness error,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,concavity error,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,concave points error,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,symmetry error,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,fractal dimension error,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,worst radius,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,worst texture,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,worst perimeter,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,worst area,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,worst smoothness,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,worst compactness,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,worst concavity,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,worst concave points,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,worst symmetry,0.0,1.0,0.0,0.0
+0.0,no_drift,10,False,455,455,worst fractal dimension,0.0,1.0,0.0,0.0

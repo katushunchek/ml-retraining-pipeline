@@ -1,93 +1,154 @@
 # ml-retraining-pipeline
 
-Учебный проект магистратуры по прикладному искусственному интеллекту.
+Учебный проект: ML-процесс от мониторинга до A/B-теста.
 
-Домашнее задание №5: «ML-процесс от мониторинга до A/B теста».
+Репозиторий: https://github.com/katushunchek/ml-retraining-pipeline
 
-## Цель
+Проект учебный. Датасет Breast Cancer Wisconsin используется только для лабораторной классификации. Это не медицинское изделие.
 
-Собрать воспроизводимый и переносимый пайплайн, который проверяет дрифт данных, при превышении порога сам переобучает модель через PyCaret, регистрирует её в MLflow и оставляет решение о переводе в Production за отдельным A/B-тестом.
+## Что делает система
 
-Проект учебный. Датасет Breast Cancer Wisconsin используется только для лабораторной классификации. Результаты нельзя применять для медицинской диагностики и клинических решений.
+1. Airflow раз в сутки или вручную считает PSI между `reference.csv` и `current.csv`.
+2. Если максимальный PSI строго больше 0.2, DAG запускает PyCaret AutoML.
+3. Если PSI не выше 0.2, обучение пропускается.
+4. Кандидат регистрируется в MLflow и переходит в Staging только если Recall выше dummy.
+5. Production меняется только отдельным решением A/B. В текущем прогоне решение: **KEEP_PRODUCTION**.
 
-## Задание вкратце
+Положительный класс — malignant, метка `1`. Основная метрика — Recall. Holdout из 114 строк не участвует в PSI, обучении и подборе порога.
 
-- Airflow не реже одного раза в сутки или вручную сравнивает обучающие и текущие данные.
-- Если PSI превышает 0.2, автоматически запускается переобучение. Если дрифта нет, переобучение не запускается.
-- PyCaret выполняет `setup` → `compare_models` → `save_model`, сравнивает несколько алгоритмов с кросс-валидацией и пишет эксперимент в MLflow (`log_experiment=True`).
-- Новая модель регистрируется в Model Registry, после проверки метрик переходит в Staging и попадает в Production только после A/B-теста.
-- Flask распределяет запросы между Production (A) и Staging (B). Доля трафика меняется без правки кода.
-- Отчёт A/B-теста считает Accuracy, Precision, Recall, F1-score, ROC-AUC и матрицу ошибок и принимает решение статистическим тестом на уровне значимости 0.05.
+## Проверенные платформы
 
-На текущем этапе реализованы структура каталогов, архитектура и документация. Код DAG, обучение, регистрация моделей, Flask и A/B-тест ещё не написаны и не запускались.
+- macOS Apple Silicon ARM64, Python 3.11.9, Docker Desktop linux/arm64: проверено 21 декабря 2026.
+- Windows: код и прежние локальные прогоны существовали, текущий интеграционный контур Airflow/Docker на Windows в этой сессии не запускался.
 
-## Датасет
+Порт 5000 на macOS занят ControlCenter. MLflow публикуется на **5001**. Flask — **8000**. Airflow — **8080**.
 
-Breast Cancer Wisconsin из `sklearn.datasets.load_breast_cancer`: 569 наблюдений, 30 числовых признаков, бинарная классификация (357 доброкачественных и 212 злокачественных). Датасет на этом этапе не загружался.
+## Окружение
 
-Положительный класс в будущей постановке — злокачественное образование. Основная метрика выбора модели — Recall этого класса. Обоснование записано в [docs/01_architecture.md](docs/01_architecture.md). В scikit-learn класс `0` означает malignant, а `1` — benign; перед обучением метки будут перекодированы так, чтобы положительным классом стала `1`.
+Нужны Python 3.11 и Docker Desktop. Airflow и PyCaret живут в разных образах.
 
-## Планируемая архитектура
+macOS / Linux:
 
-Два раздельных окружения:
-
-- официальный образ Apache Airflow только оркестрирует DAG;
-- отдельный образ Python 3.11 содержит PyCaret, клиент MLflow и Flask.
-
-Airflow не импортирует PyCaret. При обнаружении дрифта задача DAG запускает контейнер обучения через DockerOperator. Этот контейнер сам выполняет AutoML и регистрацию модели. Ветка без дрифта эту задачу пропускает.
-
-MLflow 2.16 хранит эксперименты и стадии Staging / Production. Flask читает долю трафика из конфигурации. Перевод Staging → Production выполняется отдельным шагом по заранее зафиксированному правилу A/B-теста, а не по дате обучения.
-
-Подробности и схема: [docs/01_architecture.md](docs/01_architecture.md).
-
-## Структура проекта
-
-```text
-dags/                         будущий DAG Airflow
-src/                          будущий код проверки дрифта, обучения, API и A/B-теста
-data/raw/                     исходная выгрузка датасета
-data/processed/               текущая партия для мониторинга
-data/splits/                  обучающая выборка и заблокированный holdout
-models/                       локальные копии моделей, не для Git
-reports/                      небольшие отчёты, в том числе отчёт A/B-теста
-logs/                         журналы запросов, не для Git
-tests/                        будущие автоматические тесты
-configs/                      будущие пороги, метрика и доля трафика
-scripts/                      будущие сценарии запуска, остановки и резервного копирования
-docs/                         архитектура, требования, зависимости, резервное копирование
-presentation/figures/         будущие графики по фактическим результатам
-presentation/screenshots/     будущие снимки Airflow, MLflow и Flask
-backups/                      локальные архивы, сами архивы не коммитятся
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements/pipeline.txt
+python -m pip install sqlalchemy==2.0.59
 ```
 
-## Текущий статус
-
-Этап 0, проектирование, выполнен локально. Зависимости не устанавливались, образы Docker не скачивались, службы не запускались, модели не обучались, commit и push не создавались.
-
-Актуальный журнал: [PROJECT_STATUS.md](PROJECT_STATUS.md).
-
-## Предварительные требования к окружению
-
-Проверено на этой машине 14 декабря 2026 года:
-
-- Windows 11, Python 3.11.9 в `.venv`, pip 26.3.1;
-- Git 2.53.0;
-- Docker Engine 29.10.1, Docker Compose 5.8.1;
-- Docker: 6 CPU и 3,88 ГиБ RAM.
-
-Для продолжения на другом компьютере нужен Python 3.11.x и Docker Desktop. Команды локального Python запускаются только так:
+Windows:
 
 ```powershell
-.\.venv\Scripts\python.exe
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements/pipeline.txt
 ```
 
-Глобальный Python 3.14 не используется. Инструкция переноса пока предварительная: [RESTORE.md](RESTORE.md). Реальный тест восстановления ещё не проводился.
+Не ставить Airflow в `.venv`. Не поднимать NumPy, SciPy, pandas, scikit-learn и PyCaret выше пинов `requirements/pipeline.txt`.
 
-## Документы
+На macOS перед численными командами:
 
-- [Архитектура](docs/01_architecture.md)
-- [Таблица требований](docs/requirements_checklist.md)
-- [План зависимостей](docs/dependencies_plan.md)
-- [Резервное копирование](docs/backup_strategy.md)
-- [Восстановление на другом компьютере](RESTORE.md)
-- [Журнал статуса](PROJECT_STATUS.md)
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+```
+
+## Конфигурация
+
+- `configs/training.yaml` — seed 42, 5 фолдов, Recall, список моделей
+- `configs/drift.yaml` — заранее заданный синтетический сдвиг
+- `configs/traffic.yaml` — доля модели B
+- `configs/ab_decision.yaml` — правило A/B
+- `.env.example` — локальные адреса, без секретов
+
+## Запуск служб
+
+Исходный Registry лежит в `mlflow/`. Интеграционные прогоны, которые меняют стадии, выполнялись на копии `mlflow_demo/`.
+
+```bash
+export HOST_PROJECT_ROOT="$(pwd)"
+export MLFLOW_STORE=./mlflow_demo
+docker compose build
+docker tag ml-retraining-pipeline-mlflow:latest ml-retraining-pipeline:local
+docker compose up -d mlflow airflow
+```
+
+MLflow: http://127.0.0.1:5001
+Airflow: http://127.0.0.1:8080
+Логин Airflow: `admin`, пароль в `airflow/standalone_admin_password.txt`.
+
+Flask на хосте:
+
+```bash
+export MLFLOW_TRACKING_URI=http://127.0.0.1:5001
+./.venv/bin/python src/serving/app.py
+```
+
+Проверка: `curl http://127.0.0.1:8000/health`
+
+Облегчённый MLflow без Docker, исходное хранилище:
+
+```bash
+./.venv/bin/python -m mlflow server \
+  --backend-store-uri sqlite:///mlflow/mlflow.db \
+  --artifacts-destination mlflow/artifacts \
+  --host 127.0.0.1 --port 5001
+```
+
+## Демонстрация обеих веток DAG
+
+Без дрифта, `current.csv` совпадает с reference:
+
+```bash
+docker exec ml-retraining-pipeline-airflow-1 airflow dags trigger drift_retraining --run-id manual_no_drift
+```
+
+Ожидается `skip_retraining=success` и `retrain_candidate=skipped`.
+
+С дрифтом:
+
+```bash
+./.venv/bin/python src/drift/simulate.py --apply
+docker exec ml-retraining-pipeline-airflow-1 airflow dags trigger drift_retraining --run-id manual_drift
+./.venv/bin/python src/drift/simulate.py --restore
+```
+
+Сдвиг меняет только признаки. Метки не меняются. Это не доказанный concept drift.
+
+Короткий сценарий: `scripts/run_demo.sh`.
+
+## A/B
+
+```bash
+./.venv/bin/python src/ab/run_holdout.py
+./.venv/bin/python src/ab/http_lab.py
+./.venv/bin/python src/registry/promote.py
+```
+
+`promote.py` без `--apply` только записывает решение. Текущее решение: KEEP_PRODUCTION.
+
+Доля трафика меняется в `configs/traffic.yaml` без правки кода: `0.5`, `0.3`, `0.0`.
+
+## Тесты
+
+```bash
+export MLFLOW_TRACKING_URI=http://127.0.0.1:5001
+./.venv/bin/python -m pytest tests -q
+```
+
+На 21 декабря 2026: **58 passed**.
+
+## Почему такие решения
+
+- **Recall.** В учебной постановке пропуск злокачественного класса важнее лишней тревоги. Accuracy здесь обманчива: доброкачественных строк больше.
+- **PSI.** Один заранее выбранный порог 0.2. KS и сдвиг среднего пишутся как диагностика и сами обучение не запускают.
+- **Holdout.** Иначе оценка и A/B видели бы те же строки, что обучение и мониторинг.
+- **Production и Staging.** Production обслуживает модель A. Staging — кандидат B. Успешное переобучение само Production не меняет.
+
+## Ограничения
+
+- Holdout всего 114 строк, злокачественных 42. Мощность Мак-Немара низкая.
+- Синтетический сдвиг не доказывает concept drift.
+- Исходный Registry сохранён отдельно от демонстрационной копии.
+- Скриншоты Airflow, MLflow и Flask лежат в `presentation/screenshots/`.
+- Презентация ещё не создавалась.
+
+Подробности: [FINAL_PROJECT_REPORT.md](FINAL_PROJECT_REPORT.md), [RESTORE_MAC.md](RESTORE_MAC.md), [docs/requirements_checklist.md](docs/requirements_checklist.md).

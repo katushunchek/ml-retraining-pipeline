@@ -31,11 +31,16 @@ github_token*
 Thumbs.db
 Desktop.ini
 .DS_Store
+.cursor/
+.idea/
+.vscode/
 
 # Логи выполнения. Каталог logs/ сохраняется через .gitkeep.
 logs/**
 !logs/.gitkeep
 *.log
+# Доказательства прогонов DAG хранятся в reports/airflow/ и нужны для проверки.
+!reports/airflow/**/*.log
 
 # Локальные базы SQLite и их служебные файлы
 *.db
@@ -49,6 +54,7 @@ logs/**
 # MLflow: база, история запусков и артефакты моделей не коммитятся.
 # Они сохраняются резервной копией вместе, см. docs/backup_strategy.md.
 mlflow/
+mlflow_demo/
 mlruns/
 mlartifacts/
 
@@ -60,7 +66,8 @@ models/**
 *.joblib
 
 # Служебные данные Airflow и Docker. Исходники DAG в dags/ не игнорируются.
-airflow/
+# Только корневой каталог: иначе Git прячет ещё и reports/airflow/.
+/airflow/
 docker-data/
 .docker/
 
@@ -70,3 +77,6 @@ backups/*.7z
 backups/*.tar
 backups/*.tar.gz
 backups/*.tgz
+backups/*.sha256
+backups/prechange-*/
+backups/verify-*/

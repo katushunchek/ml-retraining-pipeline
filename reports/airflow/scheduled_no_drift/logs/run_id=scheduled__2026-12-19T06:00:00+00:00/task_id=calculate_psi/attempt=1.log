@@ -1,0 +1,18 @@
+[2026-12-20T21:21:21.353+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-20T21:21:21.359+0000] {taskinstance.py:2632} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: drift_retraining.calculate_psi scheduled__2026-12-19T06:00:00+00:00 [queued]>
+[2026-12-20T21:21:21.362+0000] {taskinstance.py:2632} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: drift_retraining.calculate_psi scheduled__2026-12-19T06:00:00+00:00 [queued]>
+[2026-12-20T21:21:21.362+0000] {taskinstance.py:2885} INFO - Starting attempt 1 of 1
+[2026-12-20T21:21:21.367+0000] {taskinstance.py:2908} INFO - Executing <Task(DockerOperator): calculate_psi> on 2026-12-19 06:00:00+00:00
+[2026-12-20T21:21:21.369+0000] {standard_task_runner.py:72} INFO - Started process 50 to run task
+[2026-12-20T21:21:21.370+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'drift_retraining', 'calculate_psi', 'scheduled__2026-12-19T06:00:00+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/drift_retraining.py', '--cfg-path', '/tmp/tmpcrgsvirv']
+[2026-12-20T21:21:21.371+0000] {standard_task_runner.py:105} INFO - Job 4: Subtask calculate_psi
+[2026-12-20T21:21:21.388+0000] {task_command.py:467} INFO - Running <TaskInstance: drift_retraining.calculate_psi scheduled__2026-12-19T06:00:00+00:00 [running]> on host 20e21481b5fa
+[2026-12-20T21:21:21.412+0000] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='drift_retraining' AIRFLOW_CTX_TASK_ID='calculate_psi' AIRFLOW_CTX_EXECUTION_DATE='2026-12-19T06:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-19T06:00:00+00:00'
+[2026-12-20T21:21:21.412+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-20T21:21:21.434+0000] {docker.py:367} INFO - Starting docker container from image ml-retraining-pipeline:local
+[2026-12-20T21:21:21.813+0000] {docker.py:71} INFO - {"status": "no_drift", "branch": "skip_retraining", "retrain": false}
+[2026-12-20T21:21:21.933+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-20T21:21:21.934+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=drift_retraining, task_id=calculate_psi, run_id=scheduled__2026-12-19T06:00:00+00:00, execution_date=20261219T060000, start_date=20261220T212121, end_date=20261220T212121
+[2026-12-20T21:21:21.944+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-20T21:21:21.954+0000] {taskinstance.py:3925} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-20T21:21:21.955+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

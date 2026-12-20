@@ -1,0 +1,16 @@
+{
+  "pytest": {
+    "status": "PASSED",
+    "command": "./.venv/bin/python -m pytest tests -q",
+    "passed": 58,
+    "failed": 0,
+    "evidence": "reports/testing/pytest_output.txt"
+  },
+  "airflow_import": {"status": "PASSED", "evidence": "docker exec airflow dags list-import-errors -> No data found"},
+  "airflow_no_drift": {"status": "PASSED", "run_id": "manual_no_drift_20261221"},
+  "airflow_drift": {"status": "PASSED", "run_id": "manual_drift_pipeline_20261221"},
+  "mlflow_http": {"status": "PASSED", "uri": "http://127.0.0.1:5001"},
+  "flask_http": {"status": "PASSED", "uri": "http://127.0.0.1:8000"},
+  "windows_runtime": {"status": "NOT RUN", "reason": "Текущая проверка выполнялась на macOS ARM64"},
+  "airflow_ui_screenshots": {"status": "PASSED", "evidence": "presentation/screenshots/airflow_graph.png, airflow_grid.png, airflow_no_drift_run.png, airflow_drift_run.png, airflow_retrain_log.png"}
+}

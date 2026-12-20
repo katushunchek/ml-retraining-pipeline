@@ -1,0 +1,102 @@
+{
+  "generated_at": "2026-12-15T21:23:00+03:00",
+  "machine": {
+    "os": "macOS 27.0 (26A428)",
+    "cpu": "ARM-64",
+    "ram_bytes": 17179869184,
+    "ram_gb": 16
+  },
+  "memory_at_diagnosis": {
+    "memory_pressure_free_percent": 65,
+    "swapins": 0,
+    "swapouts": 0,
+    "pageouts": 951,
+    "oom_evidence": false,
+    "note": "Свободно около 65% страниц, swap не использовался. Признаков OOM нет."
+  },
+  "dialog": {
+    "reported_by_user": "Приложение Python неожиданно завершило работу",
+    "user_action": "Открыть снова",
+    "relaunched_extra_python_app_still_running": false
+  },
+  "crash_reports_found": [
+    {
+      "path": "~/Library/Logs/DiagnosticReports/Python-2026-12-15-210757.ips",
+      "capture_time": "2026-12-15 21:07:55.9884 +0300",
+      "proc_name": "Python",
+      "proc_path": "/Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python",
+      "pid": 9371,
+      "parent_pid": 9350,
+      "parent_proc": "Exited process",
+      "responsible_proc": "node",
+      "responsible_pid": 2188,
+      "coalition_name": "com.todesktop.230313mzl4w4u92.agent-host",
+      "exception_type": "EXC_BAD_ACCESS",
+      "exception_signal": "SIGBUS",
+      "exception_codes": "0x0000000000000002, 0x000000016b424060",
+      "exception_subtype": "KERN_PROTECTION_FAILURE at 0x000000016b424060",
+      "termination_reason": "SIGNAL 10 Bus error: 10",
+      "faulting_thread": 0,
+      "crashed_symbol": "libopenblas64_.0.dylib gemm_thread_n",
+      "vm_region": "Address is in the stack guard of thread 1. Report says: Bad access in stack guard region for thread 1 but crash was associated with thread 0.",
+      "native_libraries_named": ["libopenblas64_.0.dylib"],
+      "lightgbm_scipy_pycaret_named_in_images": false,
+      "matched_agent_command": "Sandboxed .venv Python import of mlflow at the start of the port migration. Shell exit code 138 is 128+10, SIGBUS."
+    },
+    {
+      "path": "~/Library/Logs/DiagnosticReports/Python-2026-12-15-212030.ips",
+      "capture_time": "2026-12-15 21:20:29.6587 +0300",
+      "proc_name": "Python",
+      "proc_path": "/Library/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python",
+      "pid": 10528,
+      "parent_pid": 10516,
+      "parent_proc": "Exited process",
+      "responsible_proc": "node",
+      "responsible_pid": 2188,
+      "coalition_name": "com.todesktop.230313mzl4w4u92.agent-host",
+      "exception_type": "EXC_BAD_ACCESS",
+      "exception_signal": "SIGSEGV",
+      "exception_codes": "0x0000000000000001, 0x000000016fb780b0",
+      "exception_subtype": "KERN_INVALID_ADDRESS at 0x000000016fb780b0",
+      "termination_reason": "SIGNAL 11 Segmentation fault: 11",
+      "faulting_thread": 0,
+      "crashed_symbol": "libopenblas64_.0.dylib gemm_thread_n",
+      "vm_region": "Address is 177 bytes after the end of thread 0 stack. Not an allocated region.",
+      "native_libraries_named": ["libopenblas64_.0.dylib"],
+      "lightgbm_scipy_pycaret_named_in_images": false,
+      "matched_agent_command": "Sandboxed .venv Python that imported pandas during the prediction audit. Shell exit code 139 is 128+11, SIGSEGV."
+    }
+  ],
+  "other_reports_not_this_python_app": [
+    "/Library/Logs/DiagnosticReports/Python_2026-12-15-191717_MacBook-Air-Ekaterina.diag is a system diagnostic from 19:17, before MLflow and Flask were started in this session. It is not an .ips crash of the project interpreter and was not used as the cause."
+  ],
+  "cause": "Both user-visible Python.app crashes are OpenBLAS gemm_thread_n hitting a stack guard or an address just past the thread stack. The responsible process is the Cursor agent host (node), and both timestamps match sandboxed agent commands, not MLflow or Flask. The same imports succeed when Python runs outside that sandbox. This is not an out-of-memory kill and not a corrupted project database.",
+  "services_after_reopen": {
+    "mlflow": "one server on 127.0.0.1:5001, gunicorn master pid 9636, four workers, started before the 21:20 crash and still listening",
+    "flask": "one server on 127.0.0.1:8000, pid 9993, still listening",
+    "port_5000": "ControlCenter pid 822, not touched",
+    "duplicate_mlflow_or_flask": false
+  },
+  "project_integrity": {
+    "mlflow_integrity_check": "ok",
+    "requests_integrity_check": "ok",
+    "registry": [
+      {"version": "1", "stage": "Staging"},
+      {"version": "2", "stage": "Production"}
+    ],
+    "requests_rows": 3,
+    "sha256": {
+      "models/breast_cancer_reference.pkl": "b3ac112960ca2347bfaebb2928f6c25e5590c588f91cd6c76671bb194f61ca8f",
+      "models/logistic_regression_baseline.pkl": "87a661e18de76e1a7815452584c9c34e3b699885a82815435b55cdd6c6879974",
+      "data/raw/breast_cancer.csv": "31d9ef5e091619aa2e970163522bffa9fbd9c173cd3ba0da1dbd0f8ab7900616",
+      "data/splits/reference.csv": "ad77228db502a5064177c6c9f283dc58248da10df397be1461021feccaec91dd",
+      "data/splits/holdout.csv": "c4114f72ef9e36ea963f326999e783bb444afb92bdd9c99bbd86198ef9576aa8",
+      "data/processed/current.csv": "ad77228db502a5064177c6c9f283dc58248da10df397be1461021feccaec91dd",
+      "mlflow/mlflow.db": "a3b3ff790cba601edb36fc2bfec5e8511c42bc0a0dc25a99c03be9e464da8656",
+      "logs/requests.db": "3fa235ed5537d0988297efdb21dea46315ecd875a5ee10673e0dc39aa5b47234"
+    }
+  },
+  "remediation": "Python and .venv were not reinstalled. New training entry points set OPENBLAS_NUM_THREADS, OMP_NUM_THREADS and VECLIB_MAXIMUM_THREADS to 1 before numerical imports. Agent commands that import NumPy run outside the sandbox. Serving and MLflow processes were left running.",
+  "python_executable": "/Users/katushunchek/Projects/ml-retraining-pipeline/.venv/bin/python",
+  "python_version": "3.11.9"
+}

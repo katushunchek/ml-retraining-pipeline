@@ -1,0 +1,21 @@
+[2026-12-20T21:23:46.732+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-20T21:23:46.737+0000] {taskinstance.py:2632} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: drift_retraining.branch_on_psi manual_drift_pipeline_20261221 [queued]>
+[2026-12-20T21:23:46.739+0000] {taskinstance.py:2632} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: drift_retraining.branch_on_psi manual_drift_pipeline_20261221 [queued]>
+[2026-12-20T21:23:46.739+0000] {taskinstance.py:2885} INFO - Starting attempt 1 of 1
+[2026-12-20T21:23:46.743+0000] {taskinstance.py:2908} INFO - Executing <Task(BranchPythonOperator): branch_on_psi> on 2026-12-20 21:23:42+00:00
+[2026-12-20T21:23:46.745+0000] {standard_task_runner.py:72} INFO - Started process 201 to run task
+[2026-12-20T21:23:46.746+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'drift_retraining', 'branch_on_psi', 'manual_drift_pipeline_20261221', '--job-id', '15', '--raw', '--subdir', 'DAGS_FOLDER/drift_retraining.py', '--cfg-path', '/tmp/tmpfey0w11p']
+[2026-12-20T21:23:46.747+0000] {standard_task_runner.py:105} INFO - Job 15: Subtask branch_on_psi
+[2026-12-20T21:23:46.759+0000] {task_command.py:467} INFO - Running <TaskInstance: drift_retraining.branch_on_psi manual_drift_pipeline_20261221 [running]> on host 20e21481b5fa
+[2026-12-20T21:23:46.777+0000] {taskinstance.py:3158} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='drift_retraining' AIRFLOW_CTX_TASK_ID='branch_on_psi' AIRFLOW_CTX_EXECUTION_DATE='2026-12-20T21:23:42+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual_drift_pipeline_20261221'
+[2026-12-20T21:23:46.777+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-20T21:23:46.781+0000] {baseoperator.py:424} WARNING - BranchPythonOperator.execute cannot be called outside TaskInstance!
+[2026-12-20T21:23:46.782+0000] {python.py:240} INFO - Done. Returned value was: retrain_candidate
+[2026-12-20T21:23:46.782+0000] {branch.py:38} INFO - Branch into retrain_candidate
+[2026-12-20T21:23:46.783+0000] {skipmixin.py:233} INFO - Following branch ('retrain_candidate',)
+[2026-12-20T21:23:46.784+0000] {skipmixin.py:281} INFO - Skipping tasks [('skip_retraining', -1)]
+[2026-12-20T21:23:46.791+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-20T21:23:46.792+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=drift_retraining, task_id=branch_on_psi, run_id=manual_drift_pipeline_20261221, execution_date=20261220T212342, start_date=20261220T212346, end_date=20261220T212346
+[2026-12-20T21:23:46.800+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-20T21:23:46.807+0000] {taskinstance.py:3925} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-20T21:23:46.808+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

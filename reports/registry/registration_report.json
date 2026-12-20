@@ -1,0 +1,97 @@
+{
+  "tracking_uri": "http://127.0.0.1:5000",
+  "source_experiment_name": "breast_cancer_reference",
+  "source_experiment_id": "478817324772635421",
+  "source_run_id": "28d4cb7c3c4f4766b8828356c869a59c",
+  "source_run_name": "Light Gradient Boosting Machine",
+  "source_metrics": {
+    "Accuracy": 0.9616,
+    "AUC": 0.9926,
+    "F1": 0.9487,
+    "Kappa": 0.9181,
+    "MCC": 0.9182,
+    "Prec": 0.9492,
+    "Recall": 0.9484,
+    "TT": 0.06
+  },
+  "source_params": {
+    "boosting_type": "gbdt",
+    "class_weight": "None",
+    "colsample_bytree": "1.0",
+    "importance_type": "split",
+    "learning_rate": "0.1",
+    "max_depth": "-1",
+    "min_child_samples": "20",
+    "min_child_weight": "0.001",
+    "min_split_gain": "0.0",
+    "num_leaves": "31",
+    "n_estimators": "100",
+    "n_jobs": "1",
+    "objective": "None",
+    "random_state": "42",
+    "reg_alpha": "0.0",
+    "reg_lambda": "0.0",
+    "subsample": "1.0",
+    "subsample_for_bin": "200000",
+    "subsample_freq": "0"
+  },
+  "server_experiment_name": "breast_cancer_registry",
+  "server_experiment_id": "1",
+  "server_run_id": "c0fb071cefcd4a90a3f7a6e0607cf16c",
+  "registered_name": "breast_cancer_classifier",
+  "version": "1",
+  "stage": "None",
+  "stage_decision": {
+    "stage": null,
+    "admitted": false,
+    "reason": "В сохранённых метриках сравнения нет пары Recall модели и Recall dummy-классификатора"
+  },
+  "registry_versions": [
+    "1"
+  ],
+  "artifact_path": "model",
+  "model_uri": "models:/breast_cancer_classifier/1",
+  "flavors": [
+    "sklearn",
+    "python_function"
+  ],
+  "artifact_names": [
+    "model",
+    "pycaret_model"
+  ],
+  "local_model_type": "pycaret.internal.pipeline.Pipeline",
+  "sklearn_pipeline": true,
+  "local_predict": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "registry_predict": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "positive_class_probability": [
+    0.9991802436889179,
+    0.9999745755106269,
+    0.998974832312838,
+    0.9934894761002532,
+    0.9977476657069412
+  ],
+  "prediction_row_ids": [
+    0,
+    2,
+    3,
+    4,
+    5
+  ],
+  "holdout_used": false,
+  "retrained": false,
+  "mlruns_unchanged": true,
+  "model_file_unchanged": true,
+  "model_sha256": "b3ac112960ca2347bfaebb2928f6c25e5590c588f91cd6c76671bb194f61ca8f"
+}
